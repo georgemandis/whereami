@@ -254,6 +254,7 @@ fn geocoderBlockInvoke(block: *GeocoderBlockLiteral, placemarks: ?objc.id, err: 
 
     const address = Address{
         .street = extractStreet(placemark) catch &[_]u8{},
+        .neighborhood = extractPlacemarkField(placemark, "subLocality") catch &[_]u8{},
         .city = extractPlacemarkField(placemark, "locality") catch &[_]u8{},
         .state = extractPlacemarkField(placemark, "administrativeArea") catch &[_]u8{},
         .postal_code = extractPlacemarkField(placemark, "postalCode") catch &[_]u8{},
@@ -263,7 +264,7 @@ fn geocoderBlockInvoke(block: *GeocoderBlockLiteral, placemarks: ?objc.id, err: 
     // Open ocean and similar spots come back as a placemark with no address
     // components at all. Report that as "no address" rather than an empty one.
     // (Nothing to free: empty fields are never heap-allocated.)
-    const has_any_field = address.street.len + address.city.len + address.state.len +
+    const has_any_field = address.street.len + address.neighborhood.len + address.city.len + address.state.len +
         address.postal_code.len + address.country.len > 0;
     if (has_any_field) {
         geocode_result_address = address;
@@ -378,6 +379,7 @@ pub fn freeAddress(allocator: std.mem.Allocator, address: Address) void {
     _ = allocator; // Fields allocated with c_allocator in block callback
     const alloc = std.heap.c_allocator;
     if (address.street.len > 0) alloc.free(@constCast(address.street));
+    if (address.neighborhood.len > 0) alloc.free(@constCast(address.neighborhood));
     if (address.city.len > 0) alloc.free(@constCast(address.city));
     if (address.state.len > 0) alloc.free(@constCast(address.state));
     if (address.postal_code.len > 0) alloc.free(@constCast(address.postal_code));

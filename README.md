@@ -33,7 +33,7 @@ Location: 38.8977, -77.0366
 Address: 1600 Pennsylvania Ave NW, Washington, DC, 20500, US
 
 $ whereami "1600 Pennsylvania Ave NW, Washington, DC" --json
-{"latitude":38.8976635,"longitude":-77.036574,"accuracy":0,"address":{"street":"1600 Pennsylvania Ave NW","city":"Washington","state":"DC","postal_code":"20500","country":"US"}}
+{"latitude":38.8976635,"longitude":-77.036574,"accuracy":0,"address":{"street":"1600 Pennsylvania Ave NW","neighborhood":"Washington Mall","city":"Washington","state":"DC","postal_code":"20500","country":"US"}}
 ```
 
 ## Install
@@ -97,6 +97,8 @@ The JSON shape is the same in every mode, so an address lookup pipes into anythi
 ```bash
 whereami "350 5th Ave, New York" --json | nearme coffee
 ```
+
+`neighborhood` is the part of the city the address is in, such as `Brooklyn` in New York. It's in the JSON only, and it's empty when there isn't one.
 
 `accuracy` is `0` for `--at` and address lookups, since nothing was measured. If an address can't be found, `whereami` exits with status 1 (and prints `{"error":"address_not_found"}` with `--json`). If `--at` coordinates have no address (open ocean, say), `address` is `null` and a warning goes to stderr.
 

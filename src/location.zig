@@ -17,6 +17,8 @@ pub const Location = struct {
 
 pub const Address = struct {
     street: []const u8,
+    /// Neighborhood or borough within the city ("Brooklyn"), where there is one.
+    neighborhood: []const u8,
     city: []const u8,
     state: []const u8,
     postal_code: []const u8,

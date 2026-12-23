@@ -90,6 +90,8 @@ fn printJson(
         try writer.print(",\"address\":{{", .{});
         try writer.print("\"street\":\"", .{});
         try writeJsonString(writer, a.street);
+        try writer.print("\",\"neighborhood\":\"", .{});
+        try writeJsonString(writer, a.neighborhood);
         try writer.print("\",\"city\":\"", .{});
         try writeJsonString(writer, a.city);
         try writer.print("\",\"state\":\"", .{});
